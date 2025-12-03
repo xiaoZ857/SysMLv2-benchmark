@@ -15,4 +15,4 @@ def read_files(dir, sysml=True):
 
 def embed(text):
     openai = OpenAI(api_key="")
-    return openai.embed(text, model='text-embedding-3-large')
+    return openai.embed(text, model='')
