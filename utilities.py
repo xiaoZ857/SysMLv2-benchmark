@@ -14,5 +14,5 @@ def read_files(dir, sysml=True):
 
 
 def embed(text):
-    openai = OpenAI(api_key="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")
+    openai = OpenAI(api_key="")
     return openai.embed(text, model='text-embedding-3-large')
