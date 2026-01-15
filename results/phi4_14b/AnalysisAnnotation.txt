@@ -1,0 +1,31 @@
+Block OutputDevice {
+  - brand: String
+  - modelNumber: Integer
+}
+
+Block Printer {
+  extends: OutputDevice
+  - printSpeed: Real[pages/min]
+}
+
+Block Projector {
+  extends: OutputDevice
+  - lumens: Real[lm]
+}
+
+System OfficeEquipment {
+  Printer printer1
+  Projector projector1
+
+  Internal Block Connection {
+    - connectionType: String
+    - status: Enum { "Connected", "Disconnected" }
+  }
+
+  Sequence diagram OfficeInteraction {
+    Start
+    printer1.PrintDocument()
+    projector1.DisplayPresentation()
+    End
+  }
+}

@@ -1,0 +1,28 @@
+SysML2 :: Model {
+	name = "MyModel"
+}
+SysML2 :: Package {
+	name = "System"
+	ownedModel = <MyModel>
+}
+SysML2 :: Class {
+	name = "Vehicle"
+	ownedProperty = <Property {name = "speed"; type = Real; defaultValue = 0.0}>
+	ownedAttribute = <Attribute {name = "vin"; type = String}>
+}
+SysML2 :: Class {
+	name = "Engine"
+	ownedProperty = <Property {name = "power"; type = Real; defaultValue = 100.0}>
+}
+SysML2 :: Association {
+	name = "hasEngine"
+	source = <Vehicle>
+	target = <Engine>
+	aggregation = <Aggregation {kind = composite}>
+}
+SysML2 :: DataType {
+    name = "Real"
+}
+SysML2 :: DataType {
+    name = "String"
+}
